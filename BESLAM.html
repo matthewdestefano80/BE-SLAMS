@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<!-- Created by Matthew DeStefano 2025 -->  
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEFAST + S-LAMS Assessment</title>
+  <style>
+    :root {
+      --navy: #133a63;
+      --blue: #1f6fb2;
+      --light-blue: #eaf4ff;
+      --red: #c62828;
+      --red-soft: #fff1f1;
+      --green: #1b7f43;
+      --green-soft: #eefaf3;
+      --gray-50: #f8fafc;
+      --gray-100: #edf2f7;
+      --gray-200: #dbe6f0;
+      --gray-300: #cbd5e1;
+      --gray-600: #475569;
+      --white: #ffffff;
+      --shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--gray-600);
+      background: transparent;
+    }
+
+    .embed-shell {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: clamp(8px, 1.8vw, 18px);
+    }
+
+    .tool-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f7fbff 100%);
+      border: 1px solid var(--gray-200);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .header {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 14px;
+      padding: clamp(14px, 2vw, 22px);
+      color: var(--white);
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+    }
+
+    .logo-box {
+      background: rgba(255,255,255,0.96);
+      border-radius: 14px;
+      padding: 8px 10px;
+      min-width: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-box img {
+      display: block;
+      max-width: min(210px, 34vw);
+      max-height: 46px;
+      object-fit: contain;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3vw, 2.25rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+
+    .header p {
+      margin: 5px 0 0;
+      font-size: clamp(0.82rem, 1.4vw, 0.98rem);
+      line-height: 1.35;
+      color: rgba(255,255,255,0.9);
+    }
+
+    .badge {
+      border: 1px solid rgba(255,255,255,0.48);
+      background: rgba(255,255,255,0.14);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .body-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(240px, 300px);
+      gap: clamp(12px, 1.8vw, 20px);
+      padding: clamp(12px, 2vw, 20px);
+      align-items: start;
+    }
+
+    .assessment-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .assessment-row {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr) minmax(140px, 190px);
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+
+    .letter {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--light-blue);
+      color: var(--blue);
+      font-size: 1.2rem;
+      font-weight: 900;
+    }
+
+    label strong {
+      display: block;
+      color: var(--navy);
+      font-size: 0.96rem;
+      margin-bottom: 1px;
+    }
+
+    label span {
+      display: block;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      color: #64748b;
+    }
+
+    select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--gray-300);
+      border-radius: 13px;
+      padding: 9px 36px 9px 10px;
+      font-size: 0.9rem;
+      color: var(--navy);
+      background-color: #fbfdff;
+      cursor: pointer;
+    }
+
+    select:focus {
+      outline: 3px solid rgba(31, 111, 178, 0.18);
+      border-color: var(--blue);
+    }
+
+    .results {
+      display: grid;
+      gap: 10px;
+    }
+
+    .result-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .result-label {
+      display: block;
+      color: #64748b;
+      font-size: 0.68rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .result-value {
+      margin: 0;
+      color: var(--navy);
+      font-size: clamp(1.35rem, 3vw, 1.9rem);
+      line-height: 1.05;
+      font-weight: 900;
+    }
+
+    .stroke-alert {
+      background: var(--red-soft);
+      border-color: rgba(198,40,40,0.25);
+    }
+
+    .stroke-alert .result-value { color: var(--red); }
+
+    .no-stroke {
+      background: var(--green-soft);
+      border-color: rgba(27,127,67,0.22);
+    }
+
+    .no-stroke .result-value { color: var(--green); }
+
+    .lvo-pill {
+      display: inline-flex;
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--red);
+      color: var(--white);
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .note {
+      margin: 0;
+      background: #ffffff;
+      border: 1px solid var(--gray-100);
+      border-radius: var(--radius);
+      padding: 12px;
+      font-size: 0.75rem;
+      line-height: 1.38;
+      color: #64748b;
+    }
+
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .reset-button {
+      width: 100%;
+      min-height: 44px;
+      border: 0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: var(--white);
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 16px rgba(19, 58, 99, 0.18);
+    }
+
+    .reset-button:hover {
+      filter: brightness(1.05);
+    }
+
+    .reset-button:focus {
+      outline: 3px solid rgba(31, 111, 178, 0.22);
+      outline-offset: 2px;
+    }
+
+    .footer {
+      padding: 0 20px 16px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: #64748b;
+    }
+
+    @media (max-width: 760px) {
+      .header {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
+      .badge { justify-self: start; }
+      .body-grid { grid-template-columns: 1fr; }
+      .results { grid-template-columns: 1fr 1fr; }
+      .note { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 520px) {
+      .embed-shell { padding: 6px; }
+      .tool-card { border-radius: 18px; }
+      .assessment-row { grid-template-columns: 38px 1fr; gap: 9px; }
+      .assessment-row select { grid-column: 1 / -1; }
+      .letter { width: 36px; height: 36px; border-radius: 11px; }
+      .results { grid-template-columns: 1fr; }
+      .logo-box { min-width: 0; justify-content: flex-start; }
+      .logo-box img { max-width: 200px; }
+    }
+  </style>
+</head>
+<body onload="calculateStroke()">
+  <main class="embed-shell">
+    <section class="tool-card" aria-label="BEFAST and S-LAMS Assessment Tool">
+      <header class="header">
+        <div class="logo-box">
+          <img src="https://www.southnassau.org/uploads/public/images/design/homepageImages/ms_southnassau_logo.png" alt="Mount Sinai South Nassau logo" />
+        </div>
+        <div>
+          <h1>BEFAST + S-LAMS</h1>
+          <p>Quick stroke screen with live S-LAMS scoring and Code LVO alert.</p>
+        </div>
+        <div class="badge">Stroke Triage Tool</div>
+      </header>
+
+      <div class="body-grid">
+        <div class="assessment-list">
+          <div class="assessment-row">
+            <div class="letter">B</div>
+            <label for="balance"><strong>Balance</strong><span>Unsteady gait or sudden coordination change</span></label>
+            <select id="balance" onchange="calculateStroke()"><option value="N">No</option><option value="Y">Yes</option></select>
+          </div>
+
+          <div class="assessment-row">
+            <div class="letter">E</div>
+            <label for="vision"><strong>Eyes</strong><span>Vision loss, double vision, or new visual change</span></label>
+            <select id="vision" onchange="calculateStroke()"><option value="N">No</option><option value="Y">Yes</option></select>
+          </div>
+
+          <div class="assessment-row">
+            <div class="letter">S</div>
+            <label for="facialDroop"><strong>Smile</strong><span>Facial droop</span></label>
+            <select id="facialDroop" onchange="calculateStroke()"><option value="0">Absent — 0</option><option value="1">Present — 1</option></select>
+          </div>
+
+          <div class="assessment-row">
+            <div class="letter">L</div>
+            <label for="armDrift"><strong>Lift</strong><span>Arm drift or rapid arm fall</span></label>
+            <select id="armDrift" onchange="calculateStroke()"><option value="0">Absent — 0</option><option value="1">Drifts Down — 1</option><option value="2">Falls Rapidly — 2</option></select>
+          </div>
+
+          <div class="assessment-row">
+            <div class="letter">A</div>
+            <label for="speechDeficit"><strong>Aphasia</strong><span>Speech deficit or difficulty naming objects</span></label>
+            <select id="speechDeficit" onchange="calculateStroke()"><option value="0">Absent — 0</option><option value="1">Present — 1</option></select>
+          </div>
+
+          <div class="assessment-row">
+            <div class="letter">M</div>
+            <label for="gripStrength"><strong>Motor</strong><span>Weak grip or no grip</span></label>
+            <select id="gripStrength" onchange="calculateStroke()"><option value="0">Absent — 0</option><option value="1">Weak Grip — 1</option><option value="2">No Grip — 2</option></select>
+          </div>
+        </div>
+
+        <aside class="results" aria-label="Stroke assessment results">
+          <div id="befastCard" class="result-card">
+            <span class="result-label">BEFAST Result</span>
+            <p id="result" class="result-value">BEFAST:</p>
+          </div>
+          <div id="slamsCard" class="result-card">
+            <span class="result-label">S-LAMS Score</span>
+            <p id="slamsScore" class="result-value">S-LAMS = 0</p>
+          </div>
+          
+          <div class="actions">
+            <button type="button" class="reset-button" onclick="resetAssessment()" aria-label="Reset BEFAST and S-LAMS assessment selections">Reset Assessment</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer">Created by Matthew DeStefano • 2025</div>
+    </section>
+  </main>
+
+  <script>
+    function resetAssessment() {
+      document.getElementById("balance").value = "N";
+      document.getElementById("vision").value = "N";
+      document.getElementById("facialDroop").value = "0";
+      document.getElementById("armDrift").value = "0";
+      document.getElementById("speechDeficit").value = "0";
+      document.getElementById("gripStrength").value = "0";
+      calculateStroke();
+    }
+
+    function calculateStroke() {
+      const facialDroop = parseInt(document.getElementById("facialDroop").value, 10);
+      const armDrift = parseInt(document.getElementById("armDrift").value, 10);
+      const speechDeficit = parseInt(document.getElementById("speechDeficit").value, 10);
+      const gripStrength = parseInt(document.getElementById("gripStrength").value, 10);
+      const balance = document.getElementById("balance").value;
+      const vision = document.getElementById("vision").value;
+
+      const slamsScore = facialDroop + armDrift + speechDeficit + gripStrength;
+      const stroke = (balance === "Y" || vision === "Y" || slamsScore > 0) ? "STROKE" : "NO STROKE";
+
+      const befastCard = document.getElementById("befastCard");
+      const slamsCard = document.getElementById("slamsCard");
+
+      document.getElementById("result").innerText = stroke;
+
+      befastCard.classList.toggle("stroke-alert", stroke === "STROKE");
+      befastCard.classList.toggle("no-stroke", stroke === "NO STROKE");
+
+      let slamsText = `S-LAMS = ${slamsScore}`;
+      if (slamsScore >= 4 && slamsScore <= 6) {
+        slamsText += "<br><span class='lvo-pill'>CODE LVO</span>";
+        slamsCard.classList.add("stroke-alert");
+      } else {
+        slamsCard.classList.remove("stroke-alert");
+      }
+      document.getElementById("slamsScore").innerHTML = slamsText;
+    }
+  </script>
+</body>
+</html>
